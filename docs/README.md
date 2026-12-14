@@ -19,6 +19,12 @@ flowchart LR
 
 O endereço de uma peça usa o identificador da estampa. Por exemplo, [Medusa em off-white, tamanho G](https://edy-closet.edy-scanurl-family-worker.workers.dev/#estampa=medusa&face=back&cor=off-white&tamanho=G). A troca de peça atualiza a entrada atual no histórico. Use **Arara** para retornar ao último cabide selecionado.
 
+## Movimento e confirmação
+
+Ao deslizar ou clicar em uma seta, o cabide anterior permanece visível até a próxima imagem estar pronta. Os dois cabides percorrem o varão em 480 ms. Com as setas do teclado a troca é imediata.
+
+A sacola registra o item no instante da confirmação. Ao clicar ou tocar no botão, uma miniatura com o lado e a cor escolhidos acompanha o gesto até o ícone em 520 ms. O contador destaca a chegada. Com redução de movimento, a mensagem e a quantidade confirmam a compra sem deslocamento.
+
 ## Como personalizar
 
 - Edite [catalog.js](../public/catalog.js) para mudar o nome, preço ou texto de um modelo. O campo `id` identifica a foto base e `art` identifica a estampa.

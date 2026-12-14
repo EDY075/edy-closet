@@ -169,7 +169,11 @@
       turn.setPointerCapture(e.pointerId);
     };
     turn.ontouchmove=e=>{
-      if(e.touches.length>1 && e.cancelable)e.preventDefault();
+      if(!e.cancelable)return;
+      // Evita que o navegador descarte o toque seguinte como parte do deslize.
+      const finger=e.touches[0];
+      const horizontal=first && finger && Math.abs(finger.clientX-first.x)>Math.max(10,Math.abs(finger.clientY-first.y)*1.4);
+      if(e.touches.length>1 || horizontal)e.preventDefault();
     };
     turn.onpointermove=e=>{
       const before=touches.get(e.pointerId);

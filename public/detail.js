@@ -137,7 +137,9 @@
   store.hangerClip = hanger;
 
   window.showDetail = (product, options = {}) => {
+    const outgoing=options.step && !options.instant && store.captureHanger(panel);
     release?.();
+    panel.classList.toggle('dt-comparing',Boolean(options.step));
     const tones=['original','cobalto','tangerina','fucsia','off-white'];
     let size=sizes.includes(options.size)?sizes.indexOf(options.size):1;
     let dye=Math.max(0,tones.indexOf(options.color)),back=options.face==='back';
@@ -277,21 +279,22 @@
     at('palette').querySelectorAll('button').forEach((el, i) => el.onclick = event => updateDye(i, event.detail > 0));
     at('sizes').querySelectorAll('button').forEach((el, i) => el.onclick = () => updateSize(i));
     at('hint').onclick = () => turn();
-    const step=direction=>{
+    const step=(direction,instant=false)=>{
       if(panel.inert || at('stage').classList.contains('dz-active') || panel.querySelector('dialog[open]'))return;
       const focus=document.activeElement;
       const control=focus===at('prev')?'prev':focus===at('next')?'next':null;
-      store.stepDetail(product,direction,{size:sizes[size],color:tones[dye],face:back?'back':'front',control});
+      store.stepDetail(product,direction,{instant,size:sizes[size],color:tones[dye],face:back?'back':'front',control});
     };
     at('prev').onclick=()=>step(-1);
     at('next').onclick=()=>step(1);
-    at('add').onclick = () => {
+    at('add').onclick = event => {
       const button = at('add');
       if (button.hasAttribute('aria-disabled')) return;
       button.setAttribute('aria-disabled','true');
       clearTimeout(lastTimer);
       store.add(product, sizes[size], palette[dye], dyeFilter(product, dye));
       button.innerHTML = store.icon('check', 18) + 'Adicionado à sacola';
+      if(event.detail)store.flyToBag(panel);
       firstTimer = setTimeout(() => { button.removeAttribute('aria-disabled'); }, 500);
       lastTimer = setTimeout(() => {
         button.innerHTML = buttonText;
@@ -311,6 +314,7 @@
       clearTimeout(firstTimer);
       clearTimeout(lastTimer);
       animation?.cancel();
+      store.stopEffects();
       disposeZoom?.();
       release = null;
     };
@@ -319,16 +323,10 @@
       if(event.key==='Escape')store.closeDetail();
       if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
         event.preventDefault();
-        if(!event.repeat)step(event.key==='ArrowRight'?1:-1);
+        if(!event.repeat)step(event.key==='ArrowRight'?1:-1,true);
       }
     };
-    if(options.step && !reduced.matches && panel.animate){
-      const offset=options.step*Math.min(at('stage').clientWidth*.25,175);
-      for(const el of [at('turn'),at('hook'),panel.querySelector('.pv-word')]){
-        el?.animate([{translate:offset+'px 0',opacity:0},{translate:'0px 0',opacity:getComputedStyle(el).opacity}],
-          {duration:320,easing:'cubic-bezier(.19,.78,.24,1)'});
-      }
-    }
+    if(outgoing)store.slideHanger(panel,outgoing,options.step);
     at(options.control||'topbar').focus({preventScroll:true});
   };
   window.hideDetail = () => {
