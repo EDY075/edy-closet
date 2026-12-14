@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://edy-closet.edy-scanurl-family-worker.workers.dev/"><strong>Abrir a loja →</strong></a> ·
   <a href="https://edy-closet.edy-scanurl-family-worker.workers.dev/colecao">Ver coleção</a> ·
+  <a href="https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-closet">Comparar as cores do Oni no portfólio</a> ·
   <a href="#tecnologias">Tecnologias</a> ·
   <a href="#executar-localmente">Executar localmente</a> ·
   <a href="docs/README.md">Documentação</a>
