@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ed">
+<title>Código Sombrio II · EDY CLOSET</title>
+<link rel="icon" href="./assets/logos/catedral-escura.svg">
+<link rel="stylesheet" href="./colecao.css">
+<link rel="stylesheet" href="./cabide.css">
+<link rel="stylesheet" href="./tecido.css">
+</head>
+<body>
+<header>
+<a data-logo-link="index.html" href="./index.html" class="brand"><img data-brand="escura" alt="">EDY CLOSET</a>
+<a class="rail-link" data-logo-link="index.html" href="./index.html"><svg viewBox="0 0 24 24"><path d="M12 9V8a3 3 0 1 0-3-3M12 9 2 16v2h20v-2Z"/></svg>Arara</a>
+</header>
+<main>
+<div class="intro"><h1>Código Sombrio II</h1><span id="count" aria-live="polite"></span></div>
+<div class="tools">
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input id="buscar" type="search" aria-label="Buscar peças" placeholder="Buscar peças" enterkeyhint="search"></label>
+<details id="logos">
+<summary><img id="chosen" alt="">Símbolo<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="symbols">
+<div class="marks" role="group" aria-label="Símbolo no peito"></div>
+<div class="under"><span id="symbol-name" aria-live="polite"></span><a id="download" download>Baixar SVG</a></div>
+</div>
+</details>
+</div>
+<section id="galeria" aria-label="Coleção">
+<div class="toolbar">
+<div class="toggle" role="group" aria-label="Visualização">
+<button data-side="back">Costas</button><button data-side="front">Frente</button><button data-side="art">Arte</button>
+</div>
+<div class="toggle" role="group" aria-label="Tecido">
+<button data-color="original"><i></i>Original</button><button data-color="off-white"><i></i>Off-white</button>
+</div>
+</div>
+<div class="pieces"></div>
+<p id="empty" hidden>Nenhuma peça encontrada. <button id="reset">Limpar busca</button></p>
+</section>
+<footer><a href="#galeria">Voltar ao início ↑</a></footer>
+</main>
+<dialog aria-labelledby="poster-title">
+<div class="modal">
+<div class="stage"></div>
+<div class="info">
+<div class="title"><h2 id="poster-title"></h2><span id="amount"></span></div>
+<div class="toggle" role="group" aria-label="Visualização"><button data-side="back">Costas</button><button data-side="front">Frente</button><button data-side="art">Arte</button></div>
+<div class="toggle" role="group" aria-label="Tecido"><button data-color="original"><i></i>Original</button><button data-color="off-white"><i></i>Off-white</button></div>
+<a class="go">Escolher cor e tamanho</a>
+</div>
+<div class="turn"><button id="prev" aria-label="Estampa anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" aria-label="Próxima estampa"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<button id="close" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+</div>
+</dialog>
+<script src="catalog.js"></script>
+<script>window.store={products:catalog.products,baseFilter:p=>p.id==='green'?'url(#mata)':'none'};</script>
+<script src="logos.js"></script><script src="gravuras.js"></script>
+<script src="prints.js"></script><script src="detail.js"></script><script src="tecido.js"></script><script src="colecao.js"></script>
+</body>
+</html>

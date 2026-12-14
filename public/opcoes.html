@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181818">
+<meta name="robots" content="noindex">
+<title>EDY CLOSET · Cinco opções de produto</title>
+<link rel="icon" href="./assets/logos/catedral-escura.svg">
+<style>
+@font-face{font-family:Serifa;src:url(./assets/google_fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:Corpo;src:url(./assets/google_fonts/InterTight-Medium.ttf)}
+*{box-sizing:border-box}
+body{background:#171717;color:#faf6ed;font:500 16px/1.4 Corpo,Arial,sans-serif;margin:0}
+header,section,main,footer{width:93%;max-width:1917px;margin:auto}
+header,header a,section,nav,h2{display:flex;align-items:center;gap:12px}
+header,section{justify-content:space-between}
+header{border-bottom:1px solid #fff3;padding:20px 0}
+a{color:inherit;text-decoration:none}
+header a:first-child{font:26px Serifa,serif;letter-spacing:-.03em}
+header img{width:40px;filter:invert(1)}
+section{padding:28px 0;flex-wrap:wrap}
+h1{font:400 clamp(38px,3.9vw,78px)/1.1 Serifa,serif;margin:0;letter-spacing:-.035em}
+p{margin:8px 0 0;color:#c1bdb7;max-width:56ch}
+nav{border:1px solid #fff5;gap:0;padding:3px;border-radius:5px}
+button{appearance:none;background:none;color:inherit;padding:0 22px;min-height:42px;border:0;font:inherit;cursor:pointer;border-radius:3px}
+button[aria-pressed=true]{background:#f5f1ea;color:#151515}
+main{display:grid;gap:36px 2vw;grid-template-columns:repeat(2,minmax(0,1fr))}
+main.celular{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 1.45vw}
+main img{display:block;width:100%;height:auto;border:1px solid #ffffff25}
+main a:hover img,main a:focus-visible img{outline:2px solid #faf3df;outline-offset:3px}
+h2{font:400 clamp(24px,2vw,40px)/1.1 Serifa,serif;letter-spacing:-.024em;margin:15px 0 6px}
+h2 span{font:500 15px Corpo,sans-serif;color:#c8b9a4;letter-spacing:.04em}
+main p{font-size:15px;margin:0}
+footer{padding:26px 0 38px;color:#b6b2ab;font-size:14px}
+@media(max-width:1080px){main.celular{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){main{grid-template-columns:1fr}main.celular{grid-template-columns:1fr 1fr;gap:27px 13px}main p{font-size:14px}h2{gap:7px;font-size:22px;flex-wrap:wrap}h2 span{font-size:13px}section{padding:23px 0}nav{width:100%}button{flex:1}header a:first-child{font-size:21px}header img{width:33px}}
+</style></head>
+<body>
+<header><a href="./index.html"><img src="./assets/logos/catedral-escura.svg" alt=""> EDY CLOSET</a><a href="./index.html">Voltar à arara</a></header>
+<section>
+<div><h1>Cinco formas de escolher a peça</h1><p>Abra uma opção para virar a roupa, trocar a cor e testar a sacola.</p></div>
+<nav aria-label="Prévias"><button data-mode="pc">Computador</button><button data-mode="celular">Celular</button></nav>
+</section>
+<main></main>
+<footer>As prévias usam uma sacola de teste separada da loja.</footer>
+<script>
+const variants=[
+  ['Estúdio grafite','Fundo da arara e tamanhos em uma faixa.'],
+  ['Editorial','Fundo claro e tamanhos em círculos.'],
+  ['Código vermelho','Nome em destaque e detalhes em vermelho.'],
+  ['Medidas à vista','Compare as medidas antes de selecionar o tamanho.'],
+  ['Estampa ampliada','Abra a arte de perto e confira o preço junto ao botão.']
+];
+const main=document.querySelector('main');
+const buttons=document.querySelectorAll('nav button');
+function render(mode){
+ const mobile=mode==='celular';
+ const art=mobile?'lobo':'carpa';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ main.className=mode;
+ main.innerHTML=variants.map(([name,details],i)=>{
+   const n=i+1;
+   return '<a id="visual-'+n+'" href="./index.html?visual='+n+'#estampa='+art+'&face=back"><img width="'+(mobile?390:958)+'" height="'+(mobile?844:472)+'" src="./assets/opcoes/'+mode+n+'.png" alt=""><h2><span>0'+n+'</span>'+name+'</h2><p>'+details+'</p></a>';
+ }).join('');
+}
+const query=new URLSearchParams(location.search);
+render(query.get('peca')==='lobo'?'celular':query.get('peca')==='carpa'?'pc':innerWidth<900?'celular':'pc');
+buttons.forEach(b=>b.onclick=()=>render(b.dataset.mode));
+</script></body></html>

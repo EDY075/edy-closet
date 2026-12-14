@@ -1,0 +1,70 @@
+.dt-stage .dt-turn { touch-action:pan-y; }
+.dz-toggle,.dz-controls {
+  position:absolute;
+  z-index:3;
+  background:rgb(16 15 16 / 80%);
+  color:#fff;
+  border:1px solid rgb(255 255 255 / 27%);
+  border-radius:32px;
+}
+.dz-toggle {
+  display:grid;
+  place-items:center;
+  right:clamp(12px,3vw,42px);
+  top:40px;
+  width:44px;
+  height:44px;
+}
+@media (min-width:900px) and (min-height:540px) {
+  .dz-toggle {top:calc(4cqh + 42px)}
+}
+.dz-controls {
+  display:flex;
+  align-items:center;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+}
+.dz-controls[hidden] {display:none}
+.dz-controls button {
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:44px;
+  font:600 14px 'Inter Tight',sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:inherit;
+}
+.dz-controls button:disabled {opacity:.48}
+.dz-controls .dz-reset {width:66px}
+.dt-stage.dz-active {overflow:hidden}
+.dz-active :is(.dt-rod,.dt-hook,.pv-word,.pv-switch,.pv-code) {visibility:hidden}
+.dz-active .dt-turn {top:0;touch-action:none;cursor:grab}
+.dz-active .dt-turn:active {cursor:grabbing}
+.dz-active .dt-swing {
+  animation:none;
+  left:0;
+  top:0;
+  transform-origin:0 0;
+}
+.dz-active .dt-scale {transition:none;transform:none!important}
+.dz-active .dt-piece {animation:none;translate:none}
+.dz-active .dt-shadow {display:none}
+.ampliada {display:none}
+.dz-active .ampliada {
+  display:block;
+  position:absolute;
+  height:auto;
+  pointer-events:none;
+  opacity:.98;
+}
+.dz-active .com-vetor {visibility:hidden}
+.dz-active [src$="-claro.webp"] + .ampliada {mix-blend-mode:multiply}
+.dz-active .dt-img {filter:var(--dye-filter) blur(var(--soften,.6px))!important}
+.dz-active .dt-fabric::after {
+  background: url('./assets/malha.png') 50% 50% / 24% auto repeat;
+  mask:var(--zoom-mask,var(--weave-photo)) center / 100% 100% no-repeat;
+  mix-blend-mode:overlay;
+  filter:none;
+  opacity:.38;
+}

@@ -1,0 +1,25 @@
+/* O gancho avulso acompanha o tamanho da foto na galeria e na sacola. */
+.cabide {
+  translate: 0 calc(4% - var(--pin-y) / 2);
+}
+.cabide > img:not(.dt-print) {
+  mask-image: linear-gradient(transparent var(--pin-y), black var(--pin-y));
+}
+.cabide::before {
+  content: "";
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: 8.5%;
+  aspect-ratio: 22 / 30;
+  transform: translate(-50%, -89%);
+  background: url("./assets/gancho.svg") center / contain no-repeat;
+}
+
+/* A tinta escura acompanha as dobras da malha clara. */
+.dt-fabric,.garment,.piece-art{isolation:isolate}
+.ec-back[src$="-claro.webp"]{mix-blend-mode:multiply}
+.piece-art>img[src*="bonetee_"]:first-child,
+.garment>img[src*="bonetee_"]:first-child{
+  filter:var(--ink-bone,brightness(.87) contrast(1.32));
+}

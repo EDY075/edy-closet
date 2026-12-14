@@ -1,0 +1,17 @@
+/* A própria foto fornece o relevo da malha e a luz sobre a tinta. */
+@supports (mix-blend-mode: hard-light) {
+  .ec-fabric { isolation: isolate; }
+  .ec-fabric::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: var(--neck,none);
+    background: var(--weave-photo) center / 100% 100% no-repeat;
+    filter: grayscale(1) brightness(var(--weave-mid)) contrast(var(--weave-gain));
+    mix-blend-mode: hard-light;
+    opacity: var(--weave-depth);
+    /* Protege a madeira e o vão da gola. */
+    mask-image: linear-gradient(transparent 19%, #000 25%);
+    pointer-events: none;
+  }
+}
