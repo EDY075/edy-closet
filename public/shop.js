@@ -74,7 +74,11 @@
       less.onclick = () => setQuantity(-1);
       more.onclick = () => setQuantity(1);
       remove.onclick = () => {
-        store.change(index, -store.bag[index].qty);
+        const item = store.bag[index];
+        if (!row.isConnected || !item) return;
+        const count = item.qty + (item.qty === 1 ? ' peça' : ' peças');
+        if (!window.confirm('Remover da sacola?\n\n' + description + '\n' + count)) return;
+        store.change(index, -item.qty);
         renderBag();
         const buttons = overlay.querySelectorAll('.shop-remove');
         (buttons[index] || buttons[buttons.length - 1] || overlay.querySelector('.shop-empty button')).focus({preventScroll: true});
